@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GSEB Class 12 Physics — Liberty Paperset 2027 Archive</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body {
+      background: linear-gradient(135deg, #0b0f19, #111827, #0d1117);
+      color: #e6edf3;
+      min-height: 100vh;
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    /* Sticky Top Navigation & Search Bar */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 15, 25, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 16px 20px;
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #f0f6fc;
+      letter-spacing: -0.01em;
+    }
+    .brand p {
+      font-size: 0.82rem;
+      color: #8b949e;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+      max-width: 420px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 16px 10px 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #f0f6fc;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .search-input::placeholder { color: #8b949e; }
+    .search-input:focus {
+      border-color: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #8b949e;
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1080px;
+      margin: 28px auto 0;
+      padding: 0 20px;
+    }
+
+    /* Filter Chips */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: #c9d1d9;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover { background: rgba(255, 255, 255, 0.1); }
+    .filter-btn.active {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .stats {
+      font-size: 0.84rem;
+      color: #8b949e;
+    }
+
+    /* Grid of Chapters */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .ch-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #e6edf3;
+    }
+    .q-count {
+      font-size: 0.78rem;
+      color: #8b949e;
+    }
+    .card h2 {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #f0f6fc;
+      margin-bottom: 8px;
+    }
+    .topics {
+      font-size: 0.85rem;
+      color: #9ea7b3;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.83rem;
+      color: #c9d1d9;
+    }
+    .filename {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      color: #8b949e;
+    }
+    .open-link {
+      font-weight: 600;
+      color: #f0f6fc;
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 48px 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      color: #8b949e;
+    }
+    .empty-state h3 { color: #f0f6fc; margin-bottom: 6px; font-size: 1.05rem; }
+
+    @media (max-width: 600px) {
+      .sticky-header { padding: 14px 16px; }
+      .search-wrap { max-width: 100%; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>GSEB Class 12 Physics</h1>
+        <p>Liberty Paperset 2027 • Non-MCQ Question Bank Archive</p>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon">&#128269;</span>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search chapter, topic, formula, or keyword..."
+          autocomplete="off"
+        />
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All Chapters (13)</button>
+        <button class="filter-btn" data-filter="electro">Electrostatics &amp; Current</button>
+        <button class="filter-btn" data-filter="mag">Magnetism &amp; AC</button>
+        <button class="filter-btn" data-filter="optics">Optics &amp; EM Waves</button>
+        <button class="filter-btn" data-filter="modern">Modern Physics &amp; Semi</button>
+      </div>
+      <div class="stats" id="resultCount">Showing 13 of 13 chapters</div>
+    </div>
+
+    <div class="grid" id="chapterGrid">
+
+      <a class="card" href="ch01_electric_charges.html" data-category="electro">
+        <div>
+          <div class="card-top">
+            <span class="ch-badge">Chapter 1</span>
+            <span class="q-count">8 Questions</span>
+          </div>
+          <h2>Electric Charges and Fields</h2>
+          <p class="topics">Coulomb's Law, electric field lines, Gauss's law, infinite plane sheet, thin spherical shell, dipole moment, surface charge density.</p>
+        </div>
+        <div class="card-footer">
+          <span class="filename">ch01_electric_charges.html</span>
+          <span class="open-link">Open &rarr;</span>
+        </div>
+      </a>
+
+      <a class="card" href="ch02_potential_capacitance.html" data-category="electro">
+        <div>
+          <div class="card-top">
+            <span class="ch-badge">Chapter 2</span>
+            <span class="q-count">9 Questions</span>
+          </div>
+          <h2>Electrostatic Potential &amp; Capacitance</h2>
+          <p class="topics">Potential due to point charge and dipole, potential energy of dipole, parallel plate capacitor, dielectric slab effect, square plate numerical.</p>
+        </div>
+        <div class="card-footer">
+          <span class="filename">ch02_potential_capacitance.html</span>
+          <span class="open-link">Open &rarr;</span>
+        </div>
+      </a>
+
+      <a class="card" href="ch03_current_electricity.html" data-category="electro">
+        <div>
+          <div class="card-top">
+            <span class="ch-badge">Chapter 3</span>
+            <span class="q-count">12 Questions</span>
+          </div>
+          <h2>Current Electricity</h2>
+          <p class="topics">Current density, mobility, Kirchhoff's rules, Ohm's law limitations, parallel cells, Wheatstone network, platinum thermometer, nichrome heating element.</p>
+        </div>
+        <div class="card-footer">
+          <span class="filename">ch03_current_electricity.html</span>
+          <span class="open-link">Open &rarr;</span>
+        </div>
+      </a>
+
+      <a class="card" href="ch04_moving_charges_magnetism.html" data-category="mag">
+        <div>
+          <div class="card-top">
+            <span class="ch-badge">Chapter 4 &amp; 5</span>
+            <span class="q-count">8 Questions</span>
+          </div>
+          <h2>Moving Charges and Magnetism</h2>
+          <p class="topics">Magnetic field on axis of circular coil, force on current-carrying conductor, torque on coil, electron circular path, diamagnetic vs paramagnetic, bar magnet.</p>
+        </div>
+        <div class="card-footer">
+          <span class="filename">ch04_moving_charges_magnetism.html</span>
+          <span class="open-link">Open &rarr;</span>
+        </div>
+      </a>
+
+      <a class="card" href="ch06_emi.html" data-category="mag">
+        <div>
+          <div class="card-top">
+            <span class="ch-badge">Chapter 6</span>
+            <span class="q-count">6 Questions</span>
+          </div>
+          <h2>Electromagnetic Induction (EMI)</h2>
+          <p class="topics">Motional emf, falling wire, square loop, rotating circular coil, self induction, long solenoid inductance, back emf, energy stored, AC Generator.</p>
+        </div>
+        <div class="card-footer">
+          <span class="filename">ch06_emi.html</span>
+          <span class="open-link">Open &rarr;</span>
+        </div>
+      </a>
+
+      <a class="card" href="ch07_alternating_current.html" data-category="mag">
+        <div>
+          <div class="card-top">
+            <span class="ch-badge">Chapter 7</span>
+            <span class="q-count">9 Questions</span>
+          </div>
+          <h2>Alternating Current (AC)</h2>
+          <p class="topics">Series LCR resonance, pure inductor &amp; capacitor circuits, average power dissipation, power factor, ideal transformer &amp; energy losses.</p>
+        </div>
+        <div class="card-footer">
+          <span class="filename">ch07_alternating_current.html</span>
+          <span class="open-link">Open &rarr;</span>
+        </div>
+      </a>
+
+      <a class="card" href="ch08_em_waves.html" data-category="optics">
+        <div>
+          <div class="card-top">
+            <span class="ch-badge">Chapter 8</span>
+            <span class="q-count">3 Questions</span>
+          </div>
+          <h2>Electromagnetic Waves</h2>
+          <p class="topics">Characteristics of EM waves, heat waves (infrared) uses, wavelength and oscillating magnetic field amplitude numerical.</p>
+        </div>
+        <div class="card-footer">
+          <span class="filename">ch08_em_waves.html</span>
+          <span class="open-link">Open &rarr;</span>
+        </div>
+      </a>
+
+      <a class="card" href="ch09_ray_optics.html" data-category="optics">
+        <div>
+          <div class="card-top">
+            <span class="ch-badge">Chapter 9</span>
+            <span class="q-count">10 Questions</span>
+          </div>
+          <h2>Ray Optics &amp; Optical Instruments</h2>
+          <p class="topics">Concave mirror, air-water refraction, optical fibre, thin lenses in contact, Lens Maker's formula, compound microscope, prism derivation &amp; graph.</p>
+        </div>
+        <div class="card-footer">
+          <span class="filename">ch09_ray_optics.html</span>
+          <span class="open-link">Open &rarr;</span>
+        </div>
+      </a>
+
+      <a class="card" href="ch10_wave_optics.html" data-category="optics">
+        <div>
+          <div class="card-top">
+            <span class="ch-badge">Chapter 10</span>
+            <span class="q-count">6 Questions</span>
+          </div>
+          <h2>Wave Optics</h2>
+          <p class="topics">Huygens' principle reflection, Young's double-slit experiment (YDSE), fringe coincidence, intensity ratio, speed and energy across media.</p>
+        </div>
+        <div class="card-footer">
+          <span class="filename">ch10_wave_optics.html</span>
+          <span class="open-link">Open &rarr;</span>
+        </div>
+      </a>
+
+      <a class="card" href="ch11_dual_nature.html" data-category="modern">
+        <div>
+          <div class="card-top">
+            <span class="ch-badge">Chapter 11</span>
+            <span class="q-count">7 Questions</span>
+          </div>
+          <h2>Dual Nature of Radiation and Matter</h2>
+          <p class="topics">Photon properties, de Broglie wavelength, electron emission processes, photoelectric effect graphs, laser power &amp; threshold frequency.</p>
+        </div>
+        <div class="card-footer">
+          <span class="filename">ch11_dual_nature.html</span>
+          <span class="open-link">Open &rarr;</span>
+        </div>
+      </a>
+
+      <a class="card" href="ch12_atoms.html" data-category="modern">
+        <div>
+          <div class="card-top">
+            <span class="ch-badge">Chapter 12</span>
+            <span class="q-count">7 Questions</span>
+          </div>
+          <h2>Atoms</h2>
+          <p class="topics">Bohr model postulates, quantum number of Earth's orbit, hydrogen excitation (n = 3), orbital radius, velocity, and total energy derivation.</p>
+        </div>
+        <div class="card-footer">
+          <span class="filename">ch12_atoms.html</span>
+          <span class="open-link">Open &rarr;</span>
+        </div>
+      </a>
+
+      <a class="card" href="ch13_nuclei.html" data-category="modern">
+        <div>
+          <div class="card-top">
+            <span class="ch-badge">Chapter 13</span>
+            <span class="q-count">8 Questions</span>
+          </div>
+          <h2>Nuclei</h2>
+          <p class="topics">Radioactivity, proton-proton cycle, binding energy of Cu coin, Pu-239 fission, deuterium fusion, nuclear matter density, nuclear binding force.</p>
+        </div>
+        <div class="card-footer">
+          <span class="filename">ch13_nuclei.html</span>
+          <span class="open-link">Open &rarr;</span>
+        </div>
+      </a>
+
+      <a class="card" href="ch14_semiconductors.html" data-category="modern">
+        <div>
+          <div class="card-top">
+            <span class="ch-badge">Chapter 14</span>
+            <span class="q-count">8 Questions</span>
+          </div>
+          <h2>Semiconductor Electronics</h2>
+          <p class="topics">Doping concentration numerical, p-type vs n-type semiconductors, forward vs reverse bias, half-wave &amp; full-wave rectifier circuits and waveforms.</p>
+        </div>
+        <div class="card-footer">
+          <span class="filename">ch14_semiconductors.html</span>
+          <span class="open-link">Open &rarr;</span>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      <h3>No matching chapters found</h3>
+      <p>Try searching for another keyword such as "prism", "LCR", "rectifier", or "Gauss".</p>
+    </div>
+  </main>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+    const resultCount = document.getElementById('resultCount');
+    const emptyState = document.getElementById('emptyState');
+
+    let activeCategory = 'all';
+
+    function updateGrid() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+
+      cards.forEach(card => {
+        const category = card.dataset.category;
+        const text = card.textContent.toLowerCase();
+
+        const matchesCategory = activeCategory === 'all' || category === activeCategory;
+        const matchesQuery = query === '' || text.includes(query);
+
+        if (matchesCategory && matchesQuery) {
+          card.style.display = 'flex';
+          visible++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      resultCount.textContent = `Showing ${visible} of ${cards.length} chapters`;
+      emptyState.style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    searchInput.addEventListener('input', updateGrid);
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.filter;
+        updateGrid();
+      });
+    });
+  </script>
+
+</body>
+</html>
